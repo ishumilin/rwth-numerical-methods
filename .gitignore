@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+
+bin/
+**/bin/
+
+output/
+**/output/
+
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
