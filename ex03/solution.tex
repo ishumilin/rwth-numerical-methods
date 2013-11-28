@@ -1,0 +1,95 @@
+% ex03 (A03) — Von Neumann stability of the theta scheme
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{ex03 (A03) --- Von Neumann stability of the $\theta$-scheme}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+We study the mixed scheme for the heat equation
+\[
+\frac{u_i^{n+1}-u_i^n}{\tau} = a\left(\Theta\frac{u_{i-1}^{n+1}-2u_i^{n+1}+u_{i+1}^{n+1}}{h^2}
+ + (1-\Theta)\frac{u_{i-1}^{n}-2u_i^{n}+u_{i+1}^{n}}{h^2}\right),\quad 0\le \Theta\le 1.
+\]
+
+Let $\lambda := a\tau/h^2$. Apply the von Neumann ansatz
+$u_i^n = G^n e^{\mathrm{i} i \xi}$ with $\xi\in[0,\pi]$. The second-difference operator gives
+\[
+u_{i-1}^n - 2u_i^n + u_{i+1}^n = \left(e^{-\mathrm{i}\xi}-2+e^{\mathrm{i}\xi}\right)u_i^n
+= -4\sin^2(\xi/2)\,u_i^n.
+\]
+
+Define $s := 4\sin^2(\xi/2)\in[0,4]$. Plugging into the scheme:
+\[
+\frac{G-1}{\tau} = a\left(\Theta\frac{-sG}{h^2} + (1-\Theta)\frac{-s}{h^2}\right).
+\]
+
+Multiply by $\tau$ and use $\lambda=a\tau/h^2$:
+\[
+G-1 = -\lambda s\left(\Theta G + (1-\Theta)\right).
+\]
+
+Collect terms in $G$:
+\[
+G\left(1+\lambda s\Theta\right) = 1 - \lambda s(1-\Theta).
+\]
+
+Thus the amplification factor is
+\[
+G(\xi) = \frac{1-\lambda s(1-\Theta)}{1+\lambda s\Theta},\quad s\in[0,4].
+\]
+
+\section*{1) Unconditional stability for $\tfrac12 \le \Theta \le 1$}
+
+For $\Theta\ge 1/2$, the scheme is A-stable in the sense that $|G(\xi)|\le 1$ for all
+$\lambda\ge 0$ and all $s\in[0,4]$.
+
+Reason: for $\lambda\ge 0$, the denominator $1+\lambda s\Theta$ is positive. We can bound
+\[
+|G| \le 1 \iff \left|1-\lambda s(1-\Theta)\right| \le 1+\lambda s\Theta.
+\]
+
+Let $y := \lambda s\ge 0$. Then
+\[
+|1-y(1-\Theta)| \le 1+y\Theta.
+\]
+
+The right inequality (upper bound) holds for all $y\ge 0$. The left inequality reduces to
+\[
+-(1+y\Theta) \le 1-y(1-\Theta)
+\iff y(1-2\Theta) \le 2.
+\]
+
+If $\Theta\ge 1/2$, then $1-2\Theta\le 0$, so the inequality holds for all $y\ge 0$.
+Therefore the method is unconditionally stable for $1/2\le \Theta \le 1$.
+
+\section*{2) Conditional stability for $0 \le \Theta < \tfrac12$}
+
+For $\Theta<1/2$, the condition
+\[
+y(1-2\Theta) \le 2
+\]
+must hold for all modes. The worst case is the largest $s=4$, hence the largest $y=\lambda s=4\lambda$.
+
+So we require
+\[
+4\lambda(1-2\Theta) \le 2
+\quad\Rightarrow\quad
+\lambda \le \frac{1}{2(1-2\Theta)}.
+\]
+
+Therefore
+\[
+g(\Theta) = \frac{1}{2(1-2\Theta)},\quad 0\le \Theta < 1/2.
+\]
+
+\end{document}
